@@ -1,0 +1,30 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars.json
+*.auto.tfvars
+terraform.tfvars
+*.tfplan
+tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Secrets et environnement local
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+id_rsa*
+*.pfx
+*.p12
+
+# Script vérification de fonctionnement
+scripts/verify-before-submit.sh
