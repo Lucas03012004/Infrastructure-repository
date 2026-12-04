@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export MSYS_NO_PATHCONV=1
+
 # Variables
 LOCATION="${LOCATION:-polandcentral}"
 RG_TFSTATE="${RG_TFSTATE:-rg-tfstate-cleandrop}"
