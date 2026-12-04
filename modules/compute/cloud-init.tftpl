@@ -1,0 +1,21 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - curl
+
+runcmd:
+  - systemctl enable --now docker
+  - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+  - |
+    cat << 'EOF' > /usr/local/bin/deploy-app.sh
+    #!/bin/bash
+    set -e
+    az login --identity --client-id "${mi_client_id}"
+    az acr login --name "${acr_name}"
+    docker pull "${acr_login_server}/cleandrop-web:${image_tag}"
+    docker rm -f cleandrop-web || true
+    docker run -d --name cleandrop-web --restart unless-stopped       -p 80:8000       -e AZURE_CLIENT_ID="${mi_client_id}"       -e STORAGE_ACCOUNT_NAME="${storage_account_name}"       -e KEY_VAULT_URI="${key_vault_uri}"       -e APPLICATIONINSIGHTS_CONNECTION_STRING="${app_insights_conn}"       "${acr_login_server}/cleandrop-web:${image_tag}"
+    EOF
+  - chmod +x /usr/local/bin/deploy-app.sh
+  - /usr/local/bin/deploy-app.sh || true
