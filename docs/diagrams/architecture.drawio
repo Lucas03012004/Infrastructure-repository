@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-11-26T17:00:00.000Z" agent="CleanDrop" version="24.0.0">
+  <diagram id="arch-global" name="Architecture Globale">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="Utilisateur&#xa;(Navigateur HTTP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="210" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="rg" value="Resource Group : rg-cleandrop-prod (Tags: owner, project, environment | Azure Policy : 3 tags)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="920" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" value="Azure Load Balancer&#xa;(Standard + IP Publique)&#xa;Port 80 + Sonde /health" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="210" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="vnet" value="VNet : 10.0.0.0/16" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#e1f5fe;strokeColor=#0288d1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="430" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="snet_app" value="snet-app (10.0.1.0/24)&#xa;NSG App (Port 80 uniquement)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#ffffff;strokeColor=#0288d1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="120" width="180" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="vm" value="Compute 1 :&#xa;VM Linux (B2als_v2)&#xa;Docker : FastAPI Web&#xa;+ OpenTelemetry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="195" width="150" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="snet_data" value="snet-data (10.0.2.0/24)&#xa;NSG Data (snet-app -> 443/5432)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#ffffff;strokeColor=#0288d1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="120" width="180" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="pe" value="Private Endpoint&#xa;Blob Storage&#xa;+ Private DNS Zone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="195" width="150" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="Azure Storage Account (LRS)&#xa;- Blob (uploads/processed + Lifecycle)&#xa;- Table (filemetadata)&#xa;- Queue (sanitize-jobs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="180" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="func" value="Compute 2 (asynchrone) :&#xa;Conteneur worker (Azure Container Instances)&#xa;Lecture de la file + Nettoyage EXIF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="340" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="acr" value="Azure Container Registry&#xa;(Basic, Admin off)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="440" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sec" value="Securite :&#xa;Managed Identity + RBAC&#xa;Azure Key Vault (Secrets)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="440" width="190" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" value="Observabilite &amp; FinOps :&#xa;Log Analytics + App Insights&#xa;Dashboard + 3 alertes (LB, erreurs, CPU) + budget" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="540" width="870" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP :80" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="user" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value=":80" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="lb" target="vm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="HTTPS :443" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="vm" target="pe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Private Link" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="pe" target="storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Lecture de la file /&#xa;Blob &amp; Table" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="storage" target="func">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="AcrPull (MI)" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" edge="1" parent="1" source="vm" target="acr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Auth sans secret" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" edge="1" parent="1" source="vm" target="sec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
